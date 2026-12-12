@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WARKOVAN - Ngopi • Ngemil • Ngobrol</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="top-bar">
+        <div class="container top-bar-flex">
+            <span>NGOPI • NGEMIL • NGOBROL</span>
+            <span id="status-toko">🕒 Cipadu Jaya, Larangan</span>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="container nav-flex">
+            <div class="logo">
+                <h2>WARKOVAN</h2>
+                <span>NGOPI • NGEMIL • NGOBROL</span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#kenapa">TENTANG</a></li>
+                <li><a href="#menu">MENU</a></li>
+                <li><a href="#lokasi">LOKASI</a></li>
+            </ul>
+            <button class="menu-toggle" id="menu-toggle">☰</button>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="container hero-content">
+            <div class="glass-hero-card reveal">
+                <p class="hero-script">Selamat Datang di</p>
+                <h1>WARKOVAN</h1>
+                <p class="hero-tagline">NGOPI • NGEMIL • NGOBROL</p>
+                <p class="hero-sub">Tempat singgah paling pas buat ngopi santai, nyemil sore, sampai ngobrol
+                    ngalor-ngidul bareng temen.</p>
+                <a href="#menu" class="btn-primary">LIHAT DAFTAR MENU</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="kenapa" class="features-section">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="leaf-icon">☕</span>
+                <h2>Kenapa di Warkovan?</h2>
+                <p>Sederhana tempatnya, juara racikannya, nyaman obrolannya.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card glass-panel reveal">
+                    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80"
+                        alt="Kopi Sachet">
+                    <h3>Kopi & Non-Coffee</h3>
+                    <p>Pilihan kopi sachet legendaris sampai minuman segar, tersedia panas maupun dingin.</p>
+                </div>
+                <div class="feature-card glass-panel reveal">
+                    <img src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=600&q=80"
+                        alt="Main Course">
+                    <h3>Masak Hangat</h3>
+                    <p>Indomie dan aneka nasi dimasak dadakan dengan pilihan topping melimpah.</p>
+                </div>
+                <div class="feature-card glass-panel reveal">
+                    <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80"
+                        alt="Suasana Ngobrol">
+                    <h3>Teman Ngobrol</h3>
+                    <p>Dari roti bakar sampai mix platter, siap nemenin obrolan panjang tanpa batas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="leaf-icon">📋</span>
+                <h2>Daftar Menu & Harga</h2>
+                <p>Silakan pilih menu favoritmu, lalu pesan langsung ke kasir.</p>
+            </div>
+
+            <div class="filter-tabs reveal">
+                <button class="tab-btn active" data-filter="all">Semua</button>
+                <button class="tab-btn" data-filter="kopi">Kopi Sachet</button>
+                <button class="tab-btn" data-filter="non-coffee">Non-Coffee</button>
+                <button class="tab-btn" data-filter="snack">Snack</button>
+                <button class="tab-btn" data-filter="main">Main Course & Topping</button>
+            </div>
+
+            <div id="menu-container" class="menu-container"></div>
+        </div>
+    </section>
+
+    <section id="lokasi" class="visit-section">
+        <div class="container visit-grid glass-panel reveal">
+            <div class="visit-text">
+                <h2>Mampir ke Warkovan</h2>
+                <span class="leaf-icon">📍</span>
+                <p>Jangan lupa mampir hari ini. Bawa cerita, pulang bawa kenyang dan pikiran tenang.</p>
+
+                <div class="alamat-box">
+                    <p><strong>Alamat:</strong> Jl. KH. Wahid Hasyim No.20, RT.003/RW.06, Cipadu Jaya, Kec. Larangan,
+                        Kota Tangerang, Banten 15155</p>
+                    <p><strong>Jam Operasional:</strong> Buka Setiap Hari</p>
+                </div>
+
+                <a href="https://maps.google.com/?q=Jl.+KH.+Wahid+Hasyim+No.20,+RT.003/RW.06,+Cipadu+Jaya,+Kec.+Larangan,+Kota+Tangerang,+Banten+15155"
+                    target="_blank" class="btn-primary">BUKA GOOGLE MAPS</a>
+            </div>
+
+            <div class="visit-visual">
+                <iframe
+                    src="https://maps.google.com/maps?q=Jl.%20KH.%20Wahid%20Hasyim%20No.20,%20Cipadu%20Jaya,%20Larangan,%20Kota%20Tangerang,%20Banten%2015155&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-flex">
+            <p>© 2026 WARKOVAN. Ngopi • Ngemil • Ngobrol.</p>
+            <p>Cipadu Jaya, Kota Tangerang</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
