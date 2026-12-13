@@ -487,23 +487,30 @@ body {
 
 .qris-img-wrapper {
     background: #FFF;
-    padding: 8px;
-    border-radius: 10px;
-    display: inline-block;
+    padding: 12px;
+    border-radius: 12px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
     border: 1px solid var(--border-color);
     margin-bottom: 8px;
 }
 
-.qris-img-wrapper img {
-    width: 190px;
+#qris-dynamic-box img,
+#qris-dynamic-box canvas {
+    display: block;
+    margin: 0 auto;
+}
+
+#qris-fallback-img {
+    width: 185px;
     max-width: 100%;
     height: auto;
-    display: block;
     border-radius: 6px;
 }
 
 .qris-nominal {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 800;
     color: var(--orange-accent);
     margin-bottom: 2px;

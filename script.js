@@ -1,3 +1,40 @@
+const STATIC_QRIS_WARKOVAN = "00020101021126570011ID.DANA.WWW011893600915303679110702090367911070303UMI51440014ID.CO.QRIS.WWW0215ID10266343786510303UMI5204581253033605802ID5917Warkovan, Makanan6014Kota Tangerang61051515563042082";
+
+function hitungCRC16(str) {
+    let crc = 0xFFFF;
+    for (let c = 0; c < str.length; c++) {
+        crc ^= str.charCodeAt(c) << 8;
+        for (let i = 0; i < 8; i++) {
+            if (crc & 0x8000) {
+                crc = (crc << 1) ^ 0x1021;
+            } else {
+                crc = crc << 1;
+            }
+        }
+    }
+    let hex = (crc & 0xFFFF).toString(16).toUpperCase();
+    return hex.padStart(4, "0");
+}
+
+function buatStringQRISDinamis(qrisStatis, nominal) {
+    if (!nominal || nominal <= 0) return qrisStatis;
+
+    let qris = qrisStatis.slice(0, -4);
+    qris = qris.replace("010211", "010212");
+
+    const nominalStr = String(Math.round(nominal));
+    const panjangStr = String(nominalStr.length).padStart(2, "0");
+    const tagNominal = "54" + panjangStr + nominalStr;
+
+    const indexNegara = qris.indexOf("5802ID");
+    if (indexNegara !== -1) {
+        qris = qris.slice(0, indexNegara) + tagNominal + qris.slice(indexNegara);
+    }
+
+    const checksumBaru = hitungCRC16(qris);
+    return qris + checksumBaru;
+}
+
 const menuPOS = [
     { id: 1, nama: "Good-day Freeze (Ice)", kategori: "kopi", tag: "ICE", harga: 9000 },
     { id: 2, nama: "Good-day Cappucino (Ice)", kategori: "kopi", tag: "ICE", harga: 9000 },
@@ -80,6 +117,8 @@ const mCartTotalEl = document.getElementById("m-cart-total");
 const payBtns = document.querySelectorAll(".pay-btn");
 const cashSection = document.getElementById("cash-section");
 const qrisSection = document.getElementById("qris-section");
+const qrisDynamicBox = document.getElementById("qris-dynamic-box");
+const qrisFallbackImg = document.getElementById("qris-fallback-img");
 const qrisNominalEl = document.getElementById("qris-nominal");
 const cashInput = document.getElementById("cash-input");
 const changeAmountEl = document.getElementById("change-amount");
@@ -105,6 +144,26 @@ cartBackdrop.addEventListener("click", closeMobileCart);
 
 function formatRupiah(angka) {
     return "Rp " + angka.toLocaleString("id-ID");
+}
+
+function renderDynamicQR(nominal) {
+    qrisNominalEl.textContent = formatRupiah(nominal);
+    qrisDynamicBox.innerHTML = "";
+
+    if (typeof QRCode !== "undefined") {
+        qrisFallbackImg.style.display = "none";
+        const payloadDinamis = buatStringQRISDinamis(STATIC_QRIS_WARKOVAN, nominal);
+        new QRCode(qrisDynamicBox, {
+            text: payloadDinamis,
+            width: 185,
+            height: 185,
+            colorDark: "#000000",
+            colorLight: "#FFFFFF",
+            correctLevel: QRCode.CorrectLevel.M
+        });
+    } else {
+        qrisFallbackImg.style.display = "block";
+    }
 }
 
 function renderMenu() {
@@ -223,7 +282,7 @@ function getTotalTagihan() {
 
 function updatePaymentSummary() {
     const total = getTotalTagihan();
-    qrisNominalEl.textContent = formatRupiah(total);
+    renderDynamicQR(total);
 
     if (total === 0) {
         btnCheckout.disabled = true;
@@ -272,6 +331,7 @@ payBtns.forEach(btn => {
         if (paymentMethod === "QRIS") {
             cashSection.style.display = "none";
             qrisSection.style.display = "block";
+            renderDynamicQR(getTotalTagihan());
         } else {
             cashSection.style.display = "block";
             qrisSection.style.display = "none";

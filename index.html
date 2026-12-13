@@ -9,6 +9,7 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
         rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 
 <body>
@@ -104,12 +105,13 @@
                 </div>
 
                 <div id="qris-section" class="qris-section">
-                    <p class="qris-title">Scan QRIS Warkovan</p>
+                    <p class="qris-title">QRIS Otomatis • Warkovan, Makanan</p>
                     <div class="qris-img-wrapper">
-                        <img src="qris.jpeg" alt="QRIS Warkovan" id="qris-image">
+                        <div id="qris-dynamic-box"></div>
+                        <img src="qris.jpeg" alt="QRIS Warkovan" id="qris-fallback-img" style="display: none;">
                     </div>
                     <p class="qris-nominal" id="qris-nominal">Rp 0</p>
-                    <span class="qris-sub">Tunjukkan layar ke customer untuk scan</span>
+                    <span class="qris-sub">Nominal otomatis terisi saat di-scan customer</span>
                 </div>
 
                 <button id="btn-checkout" class="btn-checkout" disabled>🖨️ Proses & Cetak Struk</button>
