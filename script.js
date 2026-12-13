@@ -75,12 +75,33 @@ const tabBtns = document.querySelectorAll(".tab-btn");
 const cartItemsEl = document.getElementById("cart-items");
 const totalQtyEl = document.getElementById("total-qty");
 const totalPriceEl = document.getElementById("total-price");
+const mCartCountEl = document.getElementById("m-cart-count");
+const mCartTotalEl = document.getElementById("m-cart-total");
 const payBtns = document.querySelectorAll(".pay-btn");
 const cashSection = document.getElementById("cash-section");
+const qrisSection = document.getElementById("qris-section");
+const qrisNominalEl = document.getElementById("qris-nominal");
 const cashInput = document.getElementById("cash-input");
 const changeAmountEl = document.getElementById("change-amount");
 const btnCheckout = document.getElementById("btn-checkout");
 const customerNameInput = document.getElementById("customer-name");
+
+const cartPanel = document.getElementById("cart-panel");
+const cartBackdrop = document.getElementById("cart-backdrop");
+
+function openMobileCart() {
+    cartPanel.classList.add("open");
+    cartBackdrop.classList.add("show");
+}
+
+function closeMobileCart() {
+    cartPanel.classList.remove("open");
+    cartBackdrop.classList.remove("show");
+}
+
+document.getElementById("btn-open-cart").addEventListener("click", openMobileCart);
+document.getElementById("btn-close-cart").addEventListener("click", closeMobileCart);
+cartBackdrop.addEventListener("click", closeMobileCart);
 
 function formatRupiah(angka) {
     return "Rp " + angka.toLocaleString("id-ID");
@@ -145,6 +166,8 @@ function renderCart() {
         cartItemsEl.innerHTML = `<div class="empty-cart">Belum ada menu dipilih</div>`;
         totalQtyEl.textContent = "0";
         totalPriceEl.textContent = "Rp 0";
+        mCartCountEl.textContent = "0 Item";
+        mCartTotalEl.textContent = "Rp 0";
         updatePaymentSummary();
         return;
     }
@@ -178,6 +201,8 @@ function renderCart() {
 
     totalQtyEl.textContent = totalQty;
     totalPriceEl.textContent = formatRupiah(totalPrice);
+    mCartCountEl.textContent = totalQty + " Item";
+    mCartTotalEl.textContent = formatRupiah(totalPrice);
 
     document.querySelectorAll(".qty-btn.minus").forEach(btn => {
         btn.addEventListener("click", () => updateQty(Number(btn.dataset.id), -1));
@@ -198,6 +223,7 @@ function getTotalTagihan() {
 
 function updatePaymentSummary() {
     const total = getTotalTagihan();
+    qrisNominalEl.textContent = formatRupiah(total);
 
     if (total === 0) {
         btnCheckout.disabled = true;
@@ -213,11 +239,11 @@ function updatePaymentSummary() {
         const change = cashVal - total;
         if (change >= 0) {
             changeAmountEl.textContent = formatRupiah(change);
-            changeAmountEl.style.color = "#23422A";
+            changeAmountEl.style.color = "#26432D";
             btnCheckout.disabled = false;
         } else {
             changeAmountEl.textContent = "Kurang " + formatRupiah(Math.abs(change));
-            changeAmountEl.style.color = "#DC2626";
+            changeAmountEl.style.color = "#C83E37";
             btnCheckout.disabled = true;
         }
     }
@@ -245,8 +271,10 @@ payBtns.forEach(btn => {
 
         if (paymentMethod === "QRIS") {
             cashSection.style.display = "none";
+            qrisSection.style.display = "block";
         } else {
             cashSection.style.display = "block";
+            qrisSection.style.display = "none";
         }
         updatePaymentSummary();
     });
@@ -321,6 +349,7 @@ btnCheckout.addEventListener("click", () => {
     transactions.unshift(newTrx);
     localStorage.setItem("warkovan_pos_history", JSON.stringify(transactions));
 
+    closeMobileCart();
     populateAndPrintReceipt(newTrx);
 
     cart = [];

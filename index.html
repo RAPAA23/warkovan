@@ -3,8 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>POS Kasir - WARKOVAN</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Kasir WARKOVAN</title>
     <link rel="stylesheet" href="style.css">
     <link
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
@@ -20,12 +20,10 @@
                     <div class="brand-badge">POS</div>
                     <div>
                         <h1>WARKOVAN</h1>
-                        <span>Sistem Kasir • Cipadu Jaya</span>
+                        <span>Kasir • Cipadu Jaya</span>
                     </div>
                 </div>
-                <div class="header-actions">
-                    <button id="btn-riwayat" class="btn-outline">📊 Riwayat & Omzet</button>
-                </div>
+                <button id="btn-riwayat" class="btn-outline">📊 Omzet</button>
             </header>
 
             <div class="search-filter-bar">
@@ -42,10 +40,26 @@
             <div id="pos-menu-grid" class="pos-menu-grid"></div>
         </div>
 
-        <aside class="cart-panel">
+        <div id="mobile-cart-bar" class="mobile-cart-bar">
+            <div class="m-cart-info">
+                <span id="m-cart-count">0 Item</span>
+                <strong id="m-cart-total">Rp 0</strong>
+            </div>
+            <button id="btn-open-cart" class="btn-view-cart">Lihat Pesanan ▲</button>
+        </div>
+
+        <div id="cart-backdrop" class="cart-backdrop"></div>
+
+        <aside id="cart-panel" class="cart-panel">
             <div class="cart-header">
-                <h2>Pesanan Baru</h2>
-                <button id="btn-reset-cart" class="btn-clear">Kosongkan</button>
+                <div>
+                    <h2>Pesanan Baru</h2>
+                    <span class="mobile-hint">Cek detail & pembayaran</span>
+                </div>
+                <div class="cart-header-btns">
+                    <button id="btn-reset-cart" class="btn-clear">Hapus</button>
+                    <button id="btn-close-cart" class="btn-close-sheet">✕</button>
+                </div>
             </div>
 
             <div class="customer-info">
@@ -76,7 +90,7 @@
 
                 <div id="cash-section" class="cash-section">
                     <label for="cash-input">Uang Diterima (Rp)</label>
-                    <input type="number" id="cash-input" placeholder="0" min="0">
+                    <input type="number" id="cash-input" inputmode="numeric" placeholder="0" min="0">
                     <div class="quick-cash">
                         <button type="button" class="quick-btn" data-amount="pas">Uang Pas</button>
                         <button type="button" class="quick-btn" data-amount="20000">20rb</button>
@@ -89,6 +103,15 @@
                     </div>
                 </div>
 
+                <div id="qris-section" class="qris-section">
+                    <p class="qris-title">Scan QRIS Warkovan</p>
+                    <div class="qris-img-wrapper">
+                        <img src="qris.jpeg" alt="QRIS Warkovan" id="qris-image">
+                    </div>
+                    <p class="qris-nominal" id="qris-nominal">Rp 0</p>
+                    <span class="qris-sub">Tunjukkan layar ke customer untuk scan</span>
+                </div>
+
                 <button id="btn-checkout" class="btn-checkout" disabled>🖨️ Proses & Cetak Struk</button>
             </div>
         </aside>
@@ -97,7 +120,7 @@
     <div id="history-modal" class="modal no-print">
         <div class="modal-content">
             <div class="modal-header">
-                <h2>Rekap Transaksi Hari Ini</h2>
+                <h2>Rekap Transaksi</h2>
                 <button id="close-modal" class="close-btn">✕</button>
             </div>
             <div class="omzet-card">
