@@ -22,9 +22,10 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Install dependencies & Sync Capacitor
+      - name: Install dependencies, Generate Icon & Sync Capacitor
         run: |
           npm install
+          npx @capacitor/assets generate --android || true
           npx cap sync android
 
       - name: Build Debug APK

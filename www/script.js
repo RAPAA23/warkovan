@@ -105,6 +105,7 @@ let activeCategory = "all";
 let searchQuery = "";
 let paymentMethod = "Tunai";
 let transactions = JSON.parse(localStorage.getItem("warkovan_pos_history")) || [];
+let activeReceiptTrx = null;
 
 const menuGrid = document.getElementById("pos-menu-grid");
 const searchInput = document.getElementById("search-input");
@@ -127,6 +128,7 @@ const customerNameInput = document.getElementById("customer-name");
 
 const cartPanel = document.getElementById("cart-panel");
 const cartBackdrop = document.getElementById("cart-backdrop");
+const receiptModal = document.getElementById("receipt-modal");
 
 function openMobileCart() {
     cartPanel.classList.add("open");
@@ -361,7 +363,97 @@ document.getElementById("btn-reset-cart").addEventListener("click", () => {
     renderCart();
 });
 
-function populateAndPrintReceipt(trx) {
+function formatBarisStruk(kiri, kanan) {
+    const lebar = 32;
+    const sisa = lebar - kiri.length - kanan.length;
+    if (sisa <= 0) return kiri + " " + kanan;
+    return kiri + " ".repeat(sisa) + kanan;
+}
+
+function buildThermalText(trx) {
+    const garis = "--------------------------------";
+    let lines = [];
+    lines.push("WARKOVAN");
+    lines.push("ngopi, ngemil, ngobrol!");
+    lines.push("Jl. KH. Wahid Hasyim No.20");
+    lines.push("Cipadu Jaya, Kota Tangerang");
+    lines.push(garis);
+    lines.push("No   : " + trx.id);
+    lines.push("Tgl  : " + trx.tanggal);
+    lines.push("Cust : " + trx.customer);
+    lines.push("Bayar: " + trx.metode);
+    lines.push(garis);
+
+    trx.items.forEach(item => {
+        lines.push(item.nama);
+        if (item.note) {
+            lines.push(" *" + item.note);
+        }
+        const qtyHarga = item.qty + " x " + item.harga.toLocaleString("id-ID");
+        const subtotal = (item.qty * item.harga).toLocaleString("id-ID");
+        lines.push(formatBarisStruk(qtyHarga, subtotal));
+    });
+
+    lines.push(garis);
+    lines.push(formatBarisStruk("TOTAL", formatRupiah(trx.total)));
+    lines.push(formatBarisStruk("BAYAR", formatRupiah(trx.bayar)));
+    lines.push(formatBarisStruk("KEMBALI", formatRupiah(trx.kembali)));
+    lines.push(garis);
+    lines.push("Terima kasih sudah nongs!");
+    lines.push("SSID : Warkovan");
+    lines.push("Pass : Kopinyasatu");
+    lines.push("");
+    lines.push("");
+    lines.push("");
+    return lines.join("\n");
+}
+
+function buildEscPosBase64(trx) {
+    const ESC = "\x1B";
+    const GS = "\x1D";
+    const garis = "--------------------------------\n";
+    let cmd = "";
+    cmd += ESC + "@";
+    cmd += ESC + "a\x01";
+    cmd += GS + "!\x11" + "WARKOVAN\n";
+    cmd += GS + "!\x00" + "ngopi, ngemil, ngobrol!\n";
+    cmd += "Jl. KH. Wahid Hasyim No.20\n";
+    cmd += "Cipadu Jaya, Kota Tangerang\n";
+    cmd += garis;
+    cmd += ESC + "a\x00";
+    cmd += "No   : " + trx.id + "\n";
+    cmd += "Tgl  : " + trx.tanggal + "\n";
+    cmd += "Cust : " + trx.customer + "\n";
+    cmd += "Bayar: " + trx.metode + "\n";
+    cmd += garis;
+
+    trx.items.forEach(item => {
+        cmd += item.nama + "\n";
+        if (item.note) {
+            cmd += " *" + item.note + "\n";
+        }
+        const qtyHarga = item.qty + " x " + item.harga.toLocaleString("id-ID");
+        const subtotal = (item.qty * item.harga).toLocaleString("id-ID");
+        cmd += formatBarisStruk(qtyHarga, subtotal) + "\n";
+    });
+
+    cmd += garis;
+    cmd += ESC + "E\x01";
+    cmd += formatBarisStruk("TOTAL", formatRupiah(trx.total)) + "\n";
+    cmd += ESC + "E\x00";
+    cmd += formatBarisStruk("BAYAR", formatRupiah(trx.bayar)) + "\n";
+    cmd += formatBarisStruk("KEMBALI", formatRupiah(trx.kembali)) + "\n";
+    cmd += garis;
+    cmd += ESC + "a\x01";
+    cmd += "Terima kasih sudah nongs!\n";
+    cmd += "SSID : Warkovan\n";
+    cmd += "Pass : Kopinyasatu\n\n\n\n";
+
+    return btoa(unescape(encodeURIComponent(cmd)));
+}
+
+function showReceiptPreview(trx) {
+    activeReceiptTrx = trx;
     document.getElementById("rec-id").textContent = trx.id;
     document.getElementById("rec-date").textContent = trx.tanggal;
     document.getElementById("rec-cust").textContent = trx.customer;
@@ -383,8 +475,36 @@ function populateAndPrintReceipt(trx) {
     document.getElementById("rec-paid").textContent = formatRupiah(trx.bayar);
     document.getElementById("rec-change").textContent = formatRupiah(trx.kembali);
 
-    window.print();
+    receiptModal.classList.add("show");
 }
+
+document.getElementById("close-receipt-modal").addEventListener("click", () => {
+    receiptModal.classList.remove("show");
+});
+
+document.getElementById("btn-print-thermal").addEventListener("click", () => {
+    if (!activeReceiptTrx) return;
+    const base64Data = buildEscPosBase64(activeReceiptTrx);
+    window.location.href = "rawbt:base64," + base64Data;
+});
+
+document.getElementById("btn-copy-receipt").addEventListener("click", () => {
+    if (!activeReceiptTrx) return;
+    const teks = buildThermalText(activeReceiptTrx);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks).then(() => {
+            alert("Teks struk berhasil dicopy!");
+        });
+    } else {
+        const ta = document.createElement("textarea");
+        ta.value = teks;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        alert("Teks struk berhasil dicopy!");
+    }
+});
 
 btnCheckout.addEventListener("click", () => {
     const total = getTotalTagihan();
@@ -410,7 +530,7 @@ btnCheckout.addEventListener("click", () => {
     localStorage.setItem("warkovan_pos_history", JSON.stringify(transactions));
 
     closeMobileCart();
-    populateAndPrintReceipt(newTrx);
+    showReceiptPreview(newTrx);
 
     cart = [];
     cashInput.value = "";
@@ -437,13 +557,14 @@ function renderHistory() {
                 <h4>${trx.id} • ${trx.customer} (${trx.metode})</h4>
                 <p>${trx.tanggal} • Total: <strong>${formatRupiah(trx.total)}</strong></p>
             </div>
-            <button class="btn-reprint" data-index="${idx}">🖨️ Cetak Ulang</button>
+            <button class="btn-reprint" data-index="${idx}">🖨️ Struk</button>
         </div>
     `).join("");
 
     document.querySelectorAll(".btn-reprint").forEach(btn => {
         btn.addEventListener("click", () => {
-            populateAndPrintReceipt(transactions[Number(btn.dataset.index)]);
+            historyModal.classList.remove("show");
+            showReceiptPreview(transactions[Number(btn.dataset.index)]);
         });
     });
 }

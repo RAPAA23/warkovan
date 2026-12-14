@@ -850,3 +850,88 @@ body {
         margin-top: 6px;
     }
 }
+
+.receipt-paper {
+    background: #FFFFFF;
+    color: #111111;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    padding: 16px 14px;
+    border-radius: 8px;
+    border: 1px dashed #CBD5E1;
+    max-height: 55vh;
+    overflow-y: auto;
+}
+
+.receipt-header {
+    text-align: center;
+}
+
+.receipt-logo {
+    width: 155px;
+    max-width: 80%;
+    height: auto;
+    margin: 0 auto 6px auto;
+    display: block;
+    object-fit: contain;
+}
+
+.receipt-header .tagline {
+    font-size: 10.5px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.receipt-header .address {
+    font-size: 10px;
+    color: #475569;
+}
+
+.dashed-line {
+    border-top: 1px dashed #64748B;
+    margin: 8px 0;
+}
+
+.receipt-meta {
+    text-align: left;
+    font-size: 11px;
+}
+
+.receipt-meta p {
+    margin: 2px 0;
+}
+
+.rec-item-block {
+    margin-bottom: 6px;
+}
+
+.rec-item-title {
+    font-weight: 700;
+}
+
+.rec-item-note {
+    font-size: 10.5px;
+    color: #475569;
+    font-style: italic;
+}
+
+.rec-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+}
+
+.rec-row.bold {
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.receipt-footer {
+    text-align: center;
+    font-size: 11px;
+}
+
+.receipt-footer p {
+    margin: 2px 0;
+}

@@ -140,44 +140,59 @@
         </div>
     </div>
 
-    <div id="receipt-print-area" class="receipt-container">
-        <div class="receipt-header">
-            <h2>WARKOVAN</h2>
-            <p class="tagline">ngopi, ngemil, ngobrol sambil ngegame!</p>
-            <p class="address">Jl. KH. Wahid Hasyim No.20, Cipadu Jaya, Larangan, Kota Tangerang</p>
-            <div class="dashed-line"></div>
-            <div class="receipt-meta">
-                <p>No: <span id="rec-id">-</span></p>
-                <p>Tgl: <span id="rec-date">-</span></p>
-                <p>Cust: <span id="rec-cust">Umum</span></p>
-                <p>Bayar: <span id="rec-method">Tunai</span></p>
+    <div id="receipt-modal" class="modal no-print">
+        <div class="modal-content" style="max-width: 360px;">
+            <div class="modal-header">
+                <h2>Preview Struk</h2>
+                <button id="close-receipt-modal" class="close-btn">✕</button>
             </div>
-            <div class="dashed-line"></div>
-        </div>
 
-        <div id="rec-items" class="receipt-items"></div>
+            <div id="receipt-print-area" class="receipt-paper">
+                <div class="receipt-header">
+                    <img src="logo.png" alt="WARKOVAN" class="receipt-logo">
+                    <p class="tagline">ngopi, ngemil, ngobrol sambil ngegame!</p>
+                    <p class="address">Jl. KH. Wahid Hasyim No.20, Cipadu Jaya, Larangan, Kota Tangerang</p>
+                    <div class="dashed-line"></div>
+                    <div class="receipt-meta">
+                        <p>No: <span id="rec-id">-</span></p>
+                        <p>Tgl: <span id="rec-date">-</span></p>
+                        <p>Cust: <span id="rec-cust">Umum</span></p>
+                        <p>Bayar: <span id="rec-method">Tunai</span></p>
+                    </div>
+                    <div class="dashed-line"></div>
+                </div>
 
-        <div class="dashed-line"></div>
-        <div class="receipt-totals">
-            <div class="rec-row bold">
-                <span>TOTAL</span>
-                <span id="rec-total">Rp 0</span>
+                <div id="rec-items" class="receipt-items"></div>
+
+                <div class="dashed-line"></div>
+                <div class="receipt-totals">
+                    <div class="rec-row bold">
+                        <span>TOTAL</span>
+                        <span id="rec-total">Rp 0</span>
+                    </div>
+                    <div class="rec-row">
+                        <span>BAYAR</span>
+                        <span id="rec-paid">Rp 0</span>
+                    </div>
+                    <div class="rec-row">
+                        <span>KEMBALI</span>
+                        <span id="rec-change">Rp 0</span>
+                    </div>
+                </div>
+                <div class="dashed-line"></div>
+                <div class="receipt-footer">
+                    <p>Terima kasih sudah nongs!</p>
+                    <p>SSID : Warkovan</p>
+                    <p>Pass : Kopinyasatu</p>
+                </div>
             </div>
-            <div class="rec-row">
-                <span>BAYAR</span>
-                <span id="rec-paid">Rp 0</span>
+
+            <div class="receipt-actions">
+                <button type="button" id="btn-print-thermal" class="btn-checkout" style="margin-top: 12px;">🖨️ Cetak
+                    Thermal (Bluetooth)</button>
+                <button type="button" id="btn-copy-receipt" class="btn-outline"
+                    style="width: 100%; margin-top: 8px; justify-content: center;">📋 Copy Teks Struk</button>
             </div>
-            <div class="rec-row">
-                <span>KEMBALI</span>
-                <span id="rec-change">Rp 0</span>
-            </div>
-        </div>
-        <div class="dashed-line"></div>
-        <div class="receipt-footer">
-            <p>Terima kasih sudah nongs!</p>
-            <p>SSID : Warkovan
-            <p>Pass : Kopinyasatu
-            </p>
         </div>
     </div>
 
