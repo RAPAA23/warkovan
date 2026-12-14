@@ -25,7 +25,7 @@ jobs:
       - name: Install dependencies, Generate Icon & Sync Capacitor
         run: |
           npm install
-          npx @capacitor/assets generate --android || true
+          npx capacitor-assets generate --android
           npx cap sync android
 
       - name: Build Debug APK
