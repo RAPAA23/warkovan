@@ -22,10 +22,12 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Install dependencies, Generate Icon & Sync Capacitor
+      - name: Install dependencies, Clean Old Icons & Generate New Icon
         run: |
           npm install
-          npx capacitor-assets generate --android
+          rm -rf android/app/src/main/res/drawable*/ic_launcher*
+          rm -rf android/app/src/main/res/mipmap*/ic_launcher*
+          npx capacitor-assets generate --android --iconBackgroundColor '#FAF6EB'
           npx cap sync android
 
       - name: Build Debug APK
