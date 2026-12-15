@@ -22,12 +22,12 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Install dependencies, Clean Old Icons & Generate New Icon
+      - name: Install dependencies, Generate Warkovan Icon & Sync
         run: |
           npm install
-          rm -rf android/app/src/main/res/drawable*/ic_launcher*
-          rm -rf android/app/src/main/res/mipmap*/ic_launcher*
           npx capacitor-assets generate --android --iconBackgroundColor '#FAF6EB'
+          rm -f android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml
+          rm -f android/app/src/main/res/drawable/ic_launcher_background.xml
           npx cap sync android
 
       - name: Build Debug APK
